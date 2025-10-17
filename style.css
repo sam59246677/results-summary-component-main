@@ -1,0 +1,195 @@
+/* ---------- Root & Global Settings ---------- */
+:root {
+  /* base font-size: 10px = 1rem */
+  font-size: 62.5%;
+
+  /* Colors */
+  --clr-light-red: hsl(0, 100%, 67%);
+  --clr-yellow: hsl(39, 100%, 56%);
+  --clr-green: hsl(166, 100%, 37%);
+  --clr-blue: hsl(234, 85%, 45%);
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-pale-blue: hsl(221, 100%, 96%);
+  --clr-lavender: hsl(241, 100%, 89%);
+  --clr-dark-blue: hsl(224, 30%, 27%);
+
+  /* Gradients */
+  --gradient-bg: linear-gradient(hsl(252, 100%, 67%), hsl(241, 81%, 54%));
+  --gradient-circle: linear-gradient(hsla(256, 72%, 46%, 1), hsla(241, 72%, 46%, 0));
+
+  /* Font */
+  --ff-base: "Hanken Grotesk", sans-serif;
+  --fs-body: 1.8rem;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-extra-bold: 800;
+
+  /* Spacing */
+  --space-sm: 1.2rem;
+  --space-md: 2.4rem;
+  --space-lg: 4rem;
+
+  /* Responsive typography */
+  --fs-heading: clamp(2rem, 4vw, 2.4rem);
+}
+
+/* ---------- Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  background-color: var(--clr-pale-blue);
+  font-family: var(--ff-base);
+  font-size: var(--fs-body);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ---------- Result Card ---------- */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  max-width: 60rem;
+  background-color: var(--clr-white);
+  border-radius: 2rem;
+  box-shadow: 0 0 2rem rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* ---------- Left (Score) Section ---------- */
+.result-card__score {
+  background: var(--gradient-bg);
+  color: var(--clr-white);
+  text-align: center;
+  padding: var(--space-lg);
+  border-radius: 0 0 2rem 2rem;
+}
+
+.result-card__title {
+  font-size: var(--fs-heading);
+  opacity: 0.8;
+}
+
+.result-card__circle {
+  background: var(--gradient-circle);
+  width: 14rem;
+  height: 14rem;
+  border-radius: 50%;
+  margin: var(--space-md) auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.result-card__number {
+  font-size: 5rem;
+  font-weight: var(--fw-extra-bold);
+}
+
+.result-card__status {
+  font-size: 2.4rem;
+  margin-top: var(--space-md);
+}
+
+.result-card__description {
+  opacity: 0.9;
+  font-size: 1.6rem;
+}
+
+/* ---------- Right (Summary) Section ---------- */
+.result-card__summary {
+  padding: var(--space-lg);
+}
+
+.summary__title {
+  font-size: var(--fs-heading);
+  margin-bottom: var(--space-md);
+}
+
+.summary__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.summary__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem;
+  border-radius: 1rem;
+  font-weight: var(--fw-bold);
+}
+
+.summary__item img {
+  margin-right: 1rem;
+}
+
+/* Color variants */
+.summary__item--reaction {
+  background-color: hsla(0, 100%, 67%, 0.1);
+  color: var(--clr-light-red);
+}
+
+.summary__item--memory {
+  background-color: hsla(39, 100%, 56%, 0.1);
+  color: var(--clr-yellow);
+}
+
+.summary__item--verbal {
+  background-color: hsla(166, 100%, 37%, 0.1);
+  color: var(--clr-green);
+}
+
+.summary__item--visual {
+  background-color: hsla(234, 85%, 45%, 0.1);
+  color: var(--clr-blue);
+}
+
+/* Button */
+.summary__btn {
+  background-color: var(--clr-dark-blue);
+  color: var(--clr-white);
+  border: none;
+  border-radius: 5rem;
+  padding: 1.4rem;
+  margin-top: var(--space-md);
+  width: 100%;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.summary__btn:hover {
+  background: var(--gradient-bg);
+}
+
+/* ---------- Footer ---------- */
+.attribution {
+  position: absolute;
+  bottom: 1rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 768px) {
+  .result-card {
+    flex-direction: row;
+    max-width: 70rem;
+  }
+  .result-card__score {
+    flex: 1;
+    border-radius: 2rem 0 0 2rem;
+  }
+  .result-card__summary {
+    flex: 1;
+  }
+}
